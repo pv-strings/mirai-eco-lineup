@@ -1,0 +1,702 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>蓄電池リース ラインナップ｜ミライエコ＋</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@300;400;500;700&family=Inter+Tight:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #FFFFFF;
+    --tile: #F5F5F7;
+    --tile-hover: #EFEFF2;
+    --ink: #1D1D1F;
+    --sub: #6E6E73;
+    --faint: #86868B;
+    --line: #E3E3E8;
+    --accent: #0A66D8;
+    --accent-tint: #E8F1FD;
+    --sun: #C77700;
+    --sun-tint: #FFF4E0;
+    --leaf: #2F8F6B;
+    --num: 'Inter Tight', 'Noto Sans JP', -apple-system, 'Helvetica Neue', sans-serif;
+    --txt: 'Noto Sans JP', -apple-system, 'Hiragino Sans', 'Hiragino Kaku Gothic ProN', 'Meiryo', sans-serif;
+    --ease: cubic-bezier(.2,.7,.2,1);
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+  body {
+    font-family: var(--txt); background: var(--bg); color: var(--ink);
+    line-height: 1.6; -webkit-font-smoothing: antialiased; padding-bottom: 120px;
+  }
+  button, select { font-family: inherit; color: inherit; }
+  :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+  .wrap { max-width: 1200px; margin: 0 auto; padding: 0 28px; }
+
+  /* ナビ */
+  .topbar {
+    position: sticky; top: 0; z-index: 60;
+    background: rgba(255,255,255,0.78);
+    -webkit-backdrop-filter: saturate(180%) blur(20px); backdrop-filter: saturate(180%) blur(20px);
+    border-bottom: 1px solid rgba(0,0,0,0.06);
+  }
+  .topbar-inner { height: 56px; display: flex; align-items: center; gap: 12px; }
+  .brand { display: flex; align-items: center; gap: 10px; min-width: 0; }
+  .brand img { width: 32px; height: 32px; border-radius: 8px; object-fit: cover; }
+  .brand-name { font-weight: 700; font-size: 0.95rem; white-space: nowrap; }
+  .brand-sub { font-size: 0.72rem; color: var(--faint); white-space: nowrap; }
+  .period {
+    margin-left: auto; display: inline-grid; grid-template-columns: 1fr 1fr;
+    background: var(--tile); border-radius: 999px; padding: 3px; position: relative;
+  }
+  .period::before {
+    content: ''; position: absolute; top: 3px; bottom: 3px; left: 3px; width: calc(50% - 3px);
+    background: #fff; border-radius: 999px; box-shadow: 0 1px 4px rgba(0,0,0,0.12);
+    transition: transform .35s var(--ease);
+  }
+  .period[data-active="15"]::before { transform: translateX(100%); }
+  .period button {
+    position: relative; z-index: 1; border: 0; background: none; cursor: pointer;
+    padding: 6px 16px; font-size: 0.82rem; font-weight: 500; color: var(--sub); white-space: nowrap;
+  }
+  .period button[aria-pressed="true"] { color: var(--ink); font-weight: 700; }
+
+  /* ヒーロー */
+  .hero { padding: 72px 0 40px; text-align: center; }
+  .hero {
+    background:
+      radial-gradient(60% 70% at 50% 30%, rgba(76, 190, 110, 0.14), rgba(76, 190, 110, 0) 70%),
+      linear-gradient(#FFFFFF, #FFFFFF);
+  }
+  .hero-logo { margin: 0 auto; width: min(560px, 88vw); animation: logoIn .9s var(--ease) both; }
+  .hero-logo img { display: block; width: 100%; height: auto; filter: drop-shadow(0 14px 28px rgba(40, 140, 70, 0.18)); }
+  @keyframes logoIn { from { opacity: 0; transform: translateY(14px) scale(.97); } to { opacity: 1; transform: none; } }
+  .logo-fallback { display: block; font-size: clamp(2rem, 5vw, 3.2rem); font-weight: 700; color: #2EA44F; }
+  .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  .hero-copy {
+    font-size: clamp(1.6rem, 4vw, 2.6rem); font-weight: 700; line-height: 1.25;
+    letter-spacing: -0.01em; margin-top: 28px;
+  }
+  .lead { font-size: clamp(0.98rem, 1.6vw, 1.18rem); color: var(--sub); margin: 18px auto 0; max-width: 34em; }
+  .stats {
+    display: flex; justify-content: center; gap: clamp(28px, 6vw, 72px);
+    margin-top: 44px; flex-wrap: wrap;
+  }
+  .stat-num { font-family: var(--num); font-weight: 500; font-size: clamp(2rem, 4.4vw, 2.8rem); line-height: 1; letter-spacing: -0.02em; }
+  .stat-num small { font-family: var(--txt); font-size: 0.95rem; font-weight: 500; margin-left: 3px; letter-spacing: 0; }
+  .stat-label { font-size: 0.78rem; color: var(--faint); margin-top: 8px; }
+  .updated { font-size: 0.75rem; color: var(--faint); margin-top: 28px; }
+
+  /* フィルター */
+  .toolbar {
+    position: sticky; top: 56px; z-index: 50;
+    background: rgba(255,255,255,0.86);
+    -webkit-backdrop-filter: saturate(180%) blur(20px); backdrop-filter: saturate(180%) blur(20px);
+  }
+  .toolbar-inner { display: flex; align-items: center; gap: 12px; padding-top: 12px; padding-bottom: 12px; border-bottom: 1px solid var(--line); }
+  .chips { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; flex: 1; min-width: 0; padding: 2px; }
+  .chips::-webkit-scrollbar { display: none; }
+  .chip {
+    border: 0; background: var(--tile); cursor: pointer; flex-shrink: 0;
+    padding: 7px 15px; border-radius: 999px; font-size: 0.8rem; font-weight: 500; white-space: nowrap;
+    transition: background .2s, color .2s;
+  }
+  .chip:hover { background: var(--tile-hover); }
+  .chip[aria-pressed="true"] { background: var(--ink); color: #fff; }
+  .chip.sun[aria-pressed="true"] { background: var(--sun); color: #fff; }
+  .sep { width: 1px; height: 18px; background: var(--line); flex-shrink: 0; margin: 0 4px; }
+  .tools { display: flex; align-items: center; gap: 14px; flex-shrink: 0; }
+  .sort {
+    appearance: none; -webkit-appearance: none; border: 0; background: var(--tile)
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M1 1l4 4 4-4' stroke='%236E6E73' stroke-width='1.5' fill='none'/%3E%3C/svg%3E") no-repeat right 12px center;
+    border-radius: 999px; padding: 7px 32px 7px 14px; font-size: 0.8rem; cursor: pointer;
+  }
+  .reset-btn { border: 0; background: none; cursor: pointer; font-size: 0.8rem; color: var(--accent); }
+  .reset-btn:hover { text-decoration: underline; }
+  .result-count { font-size: 0.8rem; color: var(--faint); white-space: nowrap; }
+  .result-count b { font-family: var(--num); font-weight: 600; color: var(--ink); font-size: 0.95rem; }
+
+  /* 一覧 */
+  main { padding-top: 24px; }
+  .maker-section { padding: 40px 0 8px; }
+  .maker-head { display: flex; align-items: baseline; gap: 14px; margin-bottom: 20px; flex-wrap: wrap; }
+  .maker-head h2 { font-size: clamp(1.5rem, 3vw, 2rem); font-weight: 700; letter-spacing: -0.01em; }
+  .maker-head span { font-size: 0.82rem; color: var(--faint); }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 16px; }
+
+  .card {
+    background: var(--tile); border-radius: 22px; padding: 22px 22px 18px;
+    display: flex; flex-direction: column; min-height: 248px;
+    transition: transform .35s var(--ease), box-shadow .35s var(--ease), background .2s;
+    animation: rise .5s var(--ease) both;
+  }
+  .card:hover { transform: translateY(-3px); box-shadow: 0 14px 34px rgba(0,0,0,0.08); }
+  .card.in-compare { background: var(--accent-tint); box-shadow: inset 0 0 0 2px var(--accent); }
+  @keyframes rise { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+
+  .card-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; min-height: 22px; }
+  .maker-logo { height: 24px; max-width: 130px; object-fit: contain; object-position: left center; display: block; }
+  .card-tags { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 12px; }
+  .card-mid { display: flex; align-items: flex-end; gap: 12px; }
+  .mid-text { flex: 1; min-width: 0; }
+  .product {
+    width: 118px; height: 118px; object-fit: contain; flex-shrink: 0; margin-top: 10px;
+    mix-blend-mode: multiply; transition: transform .45s var(--ease);
+  }
+  .card:hover .product { transform: scale(1.04); }
+  .product-fig { margin: 0; display: flex; flex-direction: column; align-items: center; flex-shrink: 0; }
+  .product-fig figcaption { font-size: 0.62rem; color: var(--faint); margin-top: 2px; white-space: nowrap; }
+  .links { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 6px; }
+  .tag { font-size: 0.68rem; font-weight: 500; color: var(--sub); background: #fff; padding: 2px 9px; border-radius: 999px; }
+  .tag.sochiku { color: var(--sun); background: var(--sun-tint); font-weight: 700; }
+
+  .cap { display: flex; align-items: baseline; gap: 6px; margin-top: 18px; }
+  .cap-num { font-family: var(--num); font-weight: 300; font-size: 3.1rem; line-height: 1; letter-spacing: -0.03em; }
+  .cap-unit { font-family: var(--num); font-size: 1.05rem; font-weight: 500; }
+  .cap-v2h { font-family: var(--num); font-weight: 400; font-size: 2.6rem; line-height: 0.9; letter-spacing: -0.02em; }
+
+  .card-maker { font-size: 0.75rem; color: var(--faint); margin-top: 10px; }
+  .card-name { font-size: 0.92rem; font-weight: 500; line-height: 1.45; margin-top: 10px; }
+  .card-maker + .card-name { margin-top: 0; }
+  .catalog { font-size: 0.75rem; color: var(--accent); text-decoration: none; }
+  .catalog.sub { color: var(--faint); }
+  .catalog:hover { text-decoration: underline; }
+
+  .card-foot { margin-top: auto; padding-top: 16px; display: flex; align-items: flex-end; justify-content: space-between; gap: 10px; }
+  .price-label { font-size: 0.68rem; color: var(--faint); }
+  .price-main { font-family: var(--num); font-weight: 600; font-size: 1.65rem; line-height: 1.1; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; }
+  .price-main small { font-family: var(--txt); font-size: 0.75rem; font-weight: 500; margin-left: 2px; letter-spacing: 0; }
+  .price-tax { font-size: 0.72rem; color: var(--faint); }
+
+  .cmp {
+    border: 0; cursor: pointer; flex-shrink: 0;
+    background: #fff; color: var(--accent); font-size: 0.78rem; font-weight: 700;
+    padding: 8px 14px; border-radius: 999px; white-space: nowrap; min-width: 104px;
+    box-shadow: inset 0 0 0 1.5px var(--accent);
+    transition: background .2s, color .2s;
+  }
+  .cmp:hover { background: var(--accent-tint); }
+  .cmp[aria-pressed="true"] { background: var(--accent); color: #fff; }
+
+  .no-result { text-align: center; padding: 72px 16px; color: var(--sub); }
+  .no-result .reset-btn { margin-top: 10px; font-size: 0.9rem; }
+
+  .note { margin: 56px 0 0; padding: 22px 24px; background: var(--tile); border-radius: 18px; font-size: 0.78rem; color: var(--sub); line-height: 1.9; }
+
+  footer { margin-top: 64px; border-top: 1px solid var(--line); }
+  footer .wrap { padding-top: 24px; padding-bottom: 32px; font-size: 0.75rem; color: var(--faint); line-height: 1.9; }
+  footer strong { color: var(--sub); font-weight: 500; }
+
+  /* 比較バー */
+  #compare-bar {
+    position: fixed; left: 50%; bottom: 16px; z-index: 90;
+    width: min(960px, calc(100% - 24px));
+    background: rgba(29,29,31,0.9); color: #fff; border-radius: 22px;
+    -webkit-backdrop-filter: blur(20px); backdrop-filter: blur(20px);
+    box-shadow: 0 18px 50px rgba(0,0,0,0.25);
+    transform: translate(-50%, calc(100% + 30px)); transition: transform .45s var(--ease);
+  }
+  #compare-bar.visible { transform: translate(-50%, 0); }
+  .cb-inner { padding: 12px 14px 12px 18px; display: flex; align-items: center; gap: 14px; }
+  .cb-title { font-weight: 700; font-size: 0.85rem; white-space: nowrap; }
+  .cb-title span { display: block; font-weight: 400; font-size: 0.7rem; color: rgba(255,255,255,0.6); }
+  .cb-items { display: flex; gap: 8px; overflow-x: auto; scrollbar-width: none; flex: 1; min-width: 0; }
+  .cb-items::-webkit-scrollbar { display: none; }
+  .cb-item { flex-shrink: 0; background: rgba(255,255,255,0.1); border-radius: 12px; padding: 6px 30px 6px 12px; position: relative; }
+  .cb-item-name { font-size: 0.68rem; color: rgba(255,255,255,0.7); max-width: 160px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .cb-item-price { font-family: var(--num); font-weight: 600; font-size: 0.98rem; }
+  .cb-remove { position: absolute; top: 50%; right: 6px; transform: translateY(-50%); width: 20px; height: 20px; border: 0; border-radius: 50%; background: rgba(255,255,255,0.18); color: #fff; cursor: pointer; font-size: 0.65rem; }
+  .cb-actions { display: flex; gap: 8px; flex-shrink: 0; }
+  .cb-clear { background: none; border: 0; color: rgba(255,255,255,0.75); cursor: pointer; font-size: 0.8rem; padding: 8px; }
+  .cb-open { background: #fff; color: var(--ink); border: 0; padding: 9px 18px; border-radius: 999px; cursor: pointer; font-weight: 700; font-size: 0.82rem; white-space: nowrap; }
+
+  /* 比較モーダル */
+  #compare-modal {
+    position: fixed; inset: 0; z-index: 100; background: rgba(0,0,0,0.32);
+    -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px);
+    display: none; align-items: center; justify-content: center; padding: 20px;
+  }
+  #compare-modal.open { display: flex; }
+  .modal-inner { background: #fff; width: 100%; max-width: 1040px; max-height: 88vh; border-radius: 26px; display: flex; flex-direction: column; overflow: hidden; animation: pop .35s var(--ease); }
+  @keyframes pop { from { opacity: 0; transform: scale(.97); } to { opacity: 1; transform: none; } }
+  .modal-header { display: flex; align-items: center; padding: 22px 26px 14px; }
+  .modal-title { font-weight: 700; font-size: 1.3rem; }
+  .modal-title span { font-weight: 400; font-size: 0.82rem; color: var(--faint); margin-left: 10px; }
+  .modal-close { margin-left: auto; width: 34px; height: 34px; border-radius: 50%; border: 0; background: var(--tile); cursor: pointer; font-size: 0.9rem; }
+  .table-wrap { overflow: auto; padding: 0 12px 20px; }
+  .cmp-table { border-collapse: separate; border-spacing: 0; width: 100%; min-width: 560px; }
+  .cmp-table th, .cmp-table td { padding: 14px; text-align: left; vertical-align: top; border-bottom: 1px solid var(--line); }
+  .cmp-table thead th { position: sticky; top: 0; background: #fff; z-index: 1; }
+  .cmp-table th[scope="row"] { font-size: 0.75rem; color: var(--faint); font-weight: 500; white-space: nowrap; width: 7.5em; }
+  .cmp-maker { font-size: 0.72rem; color: var(--faint); font-weight: 400; }
+  .cmp-name { font-size: 0.9rem; font-weight: 700; }
+  .cmp-num { font-family: var(--num); font-weight: 600; font-size: 1.35rem; letter-spacing: -0.01em; font-variant-numeric: tabular-nums; }
+  .cmp-num small { font-family: var(--txt); font-size: 0.72rem; font-weight: 500; margin-left: 2px; }
+  td.best { background: #EEF7F2; }
+  .best-mark { display: inline-block; font-size: 0.66rem; font-weight: 700; color: var(--leaf); background: #fff; padding: 2px 8px; border-radius: 999px; margin-left: 8px; vertical-align: middle; box-shadow: inset 0 0 0 1px var(--leaf); }
+
+  /* レスポンシブ */
+  @media (max-width: 760px) {
+    .wrap { padding: 0 18px; }
+    .brand-sub { display: none; }
+    .period button { padding: 6px 12px; font-size: 0.78rem; }
+    .hero { padding: 44px 0 28px; }
+    .lead br { display: none; }
+    .stats { margin-top: 32px; }
+    .toolbar { position: static; }
+    .toolbar-inner { flex-direction: column; align-items: stretch; gap: 10px; }
+    .tools { justify-content: space-between; }
+    .maker-section { padding-top: 28px; }
+    .grid { grid-template-columns: 1fr; gap: 12px; }
+    .chips { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; }
+    .card { min-height: 0; padding: 16px 18px; border-radius: 20px; }
+    .card:hover { transform: none; box-shadow: none; }
+    .cap { margin-top: 8px; }
+    .cap-num { font-size: 2.4rem; }
+    .product { width: 92px; height: 92px; }
+    .card-foot { padding-top: 12px; }
+    .cmp { padding: 7px 12px; min-width: 96px; font-size: 0.75rem; }
+    .cb-inner { flex-wrap: wrap; padding: 12px; gap: 10px; }
+    .cb-items { order: 3; flex-basis: 100%; }
+    .cb-actions { margin-left: auto; }
+    #compare-modal { padding: 0; align-items: flex-end; }
+    .modal-inner { border-radius: 24px 24px 0 0; max-height: 90vh; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before { animation: none !important; transition: none !important; }
+    html { scroll-behavior: auto; }
+  }
+</style>
+</head>
+<body>
+
+<nav class="topbar">
+  <div class="wrap topbar-inner">
+    <div class="brand">
+      <img src="makingenergy1.png" alt="">
+      <div>
+        <div class="brand-name">ミライエコ＋</div>
+        <div class="brand-sub">SBI 新生銀行グループ</div>
+      </div>
+    </div>
+    <div class="period" id="period" data-active="10" role="group" aria-label="リース期間">
+      <button type="button" id="btn-10" aria-pressed="true" onclick="setLeasePeriod(10)">10年リース</button>
+      <button type="button" id="btn-15" aria-pressed="false" onclick="setLeasePeriod(15)">15年リース</button>
+    </div>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="wrap">
+    <h1 class="hero-logo">
+      <img src="assets/brand/mirai-eco-plus-logo.webp" alt="ミライエコ＋ 蓄電池リース" width="960" height="343" onerror="this.remove(); document.getElementById('page-title').className='logo-fallback'">
+      <span class="sr-only" id="page-title">ミライエコ＋ 蓄電池リース</span>
+    </h1>
+    <p class="hero-copy">蓄電池を、<br>月々のリースで。</p>
+    <p class="lead">リース期間が終わったら、そのままお客様のものに。<br>メーカーや容量、月額から、ご家庭に合う一台を選べます。</p>
+    <div class="stats">
+      <div><div class="stat-num" id="stat-min">—</div><div class="stat-label" id="stat-min-label">月額（税抜）</div></div>
+      <div><div class="stat-num" id="stat-count">—</div><div class="stat-label">ラインナップ</div></div>
+      <div><div class="stat-num" id="stat-makers">—</div><div class="stat-label">取扱メーカー</div></div>
+    </div>
+    <div class="updated" id="updated"></div>
+  </div>
+</header>
+
+<div class="toolbar">
+  <div class="wrap toolbar-inner" id="filter-section">
+    <div class="chips">
+      <span id="row-maker" style="display:contents"><span id="filter-maker" style="display:contents"></span><span class="sep"></span></span>
+      <span id="row-type" style="display:contents">
+        <button type="button" class="chip" data-group="type" data-val="ハイブリッド" aria-pressed="false" onclick="toggleFilter(this)">ハイブリッド</button>
+        <button type="button" class="chip" data-group="type" data-val="単機能" aria-pressed="false" onclick="toggleFilter(this)">単機能</button>
+        <button type="button" class="chip" data-group="type" data-val="V2H" aria-pressed="false" onclick="toggleFilter(this)">V2H</button>
+      </span>
+      <span id="row-load" style="display:contents">
+        <button type="button" class="chip" data-group="load" data-val="全負荷" aria-pressed="false" onclick="toggleFilter(this)">全負荷</button>
+        <button type="button" class="chip" data-group="load" data-val="特定負荷" aria-pressed="false" onclick="toggleFilter(this)">特定負荷</button>
+      </span>
+      <span id="row-sochiku" style="display:contents">
+        <button type="button" class="chip sun" data-group="sochiku" data-val="true" aria-pressed="false" onclick="toggleFilter(this)">創蓄連携割引</button>
+      </span>
+    </div>
+    <div class="tools">
+      <select class="sort" id="sort" onchange="applyFilters()" aria-label="並び順">
+        <option value="default">メーカー別</option>
+        <option value="price">月額が安い順</option>
+        <option value="cap">容量が大きい順</option>
+        <option value="cpk">1kWhあたりが安い順</option>
+      </select>
+      <button type="button" class="reset-btn" onclick="resetFilters()">クリア</button>
+      <div class="result-count" id="result-count"></div>
+    </div>
+  </div>
+</div>
+
+<main class="wrap">
+  <div id="lineup"></div>
+  <div class="note" id="note-text"></div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <strong>株式会社メイキングエナジー</strong>｜TEL: 0857-88-9731<br>
+    鳥取支店：鳥取市吉方温泉4-719 MORIビル2F｜福岡支店：久留米市本町2-23 豊国産業ビル2F
+  </div>
+</footer>
+
+<div id="compare-bar" aria-live="polite">
+  <div class="cb-inner">
+    <div class="cb-title">比較リスト<span id="compare-count"></span></div>
+    <div class="cb-items" id="compare-items"></div>
+    <div class="cb-actions">
+      <button type="button" class="cb-clear" onclick="clearCompare()">クリア</button>
+      <button type="button" class="cb-open" onclick="openModal()">並べて比較</button>
+    </div>
+  </div>
+</div>
+
+<div id="compare-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+  <div class="modal-inner">
+    <div class="modal-header">
+      <div class="modal-title" id="modal-title">並べて比較<span id="modal-period"></span></div>
+      <button type="button" class="modal-close" onclick="closeModal()" aria-label="閉じる">✕</button>
+    </div>
+    <div class="table-wrap" id="compare-table"></div>
+  </div>
+</div>
+
+<script>
+  let allProducts = [];
+  let settings = {};
+  let noteTextRaw = '';
+  const activeFilters = { maker: [], type: [], load: [], sochiku: [] };
+  let compareList = [];
+  let leasePeriod = 10;
+  let assetSources = null;   // assets/sources.json（取得元・製品とシリーズの対応）
+  let assetManifest = null;  // assets/manifest.json（自動取得で保存したファイル）
+
+  const ts = '?t=' + Date.now();
+
+  const optionalJson = url => fetch(url + ts).then(r => r.ok ? r.json() : null).catch(() => null);
+
+  Promise.all([
+    fetch('settings.json' + ts).then(r => r.json()),
+    fetch('lineup.json' + ts).then(r => r.json()),
+    optionalJson('assets/sources.json'),
+    optionalJson('assets/manifest.json')
+  ]).then(([s, d, src, man]) => {
+    settings = s;
+    assetSources = src;
+    assetManifest = man;
+    allProducts = d.products.map((p, i) => ({ ...p, _id: i }));
+    applySettings();
+    document.getElementById('updated').textContent = '料金表 最終更新：' + d.updated;
+    buildMakerFilters(allProducts);
+    renderStats();
+    applyFilters();
+  }).catch(() => {
+    document.getElementById('lineup').innerHTML =
+      '<div class="no-result">料金データを読み込めませんでした。ページを再読み込みしてください。</div>';
+  });
+
+  const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const yen = n => Number(n).toLocaleString();
+
+  function setLeasePeriod(period) {
+    leasePeriod = period;
+    document.getElementById('period').dataset.active = period;
+    document.getElementById('btn-10').setAttribute('aria-pressed', period === 10);
+    document.getElementById('btn-15').setAttribute('aria-pressed', period === 15);
+    renderNote();
+    renderStats();
+    applyFilters();
+    if (compareList.length > 0) updateCompareBar();
+    if (document.getElementById('compare-modal').classList.contains('open')) openModal();
+  }
+
+  function getPrice(p) {
+    return leasePeriod === 15
+      ? { ex: p.price_ex15 ?? p.price_ex, inTax: p.price_in15 ?? p.price_in }
+      : { ex: p.price_ex, inTax: p.price_in };
+  }
+
+  function renderStats() {
+    if (!allProducts.length) return;
+    const min = Math.min(...allProducts.map(p => getPrice(p).ex));
+    document.getElementById('stat-min').innerHTML = `${yen(min)}<small>円〜</small>`;
+    document.getElementById('stat-min-label').textContent = `月額・税抜（${leasePeriod}年リース）`;
+    document.getElementById('stat-count').innerHTML = `${allProducts.length}<small>製品</small>`;
+    document.getElementById('stat-makers').innerHTML = `${new Set(allProducts.map(p => p.maker)).size}<small>社</small>`;
+  }
+
+  function applySettings() {
+    const f = settings.features || {};
+    const d = settings.display || {};
+    if (d.page_title) {
+      document.getElementById('page-title').textContent = d.page_title;
+      document.title = d.page_title + ' | ミライエコ＋';
+    }
+    noteTextRaw = d.note_text || '';
+    renderNote();
+    if (f.filter_maker === false) document.getElementById('row-maker').style.display = 'none';
+    if (f.filter_type  === false) document.getElementById('row-type').style.display = 'none';
+    if (f.filter_load  === false) document.getElementById('row-load').style.display = 'none';
+    if (f.filter_sochiku === false) document.getElementById('row-sochiku').style.display = 'none';
+    if (f.compare_mode === false) document.getElementById('compare-bar').style.display = 'none';
+  }
+
+  // 注意書きの「リース期間：10年間」を選択中の期間に合わせて表示
+  function renderNote() {
+    const el = document.getElementById('note-text');
+    if (!noteTextRaw) { el.style.display = 'none'; return; }
+    const txt = noteTextRaw.replace(/リース期間：\d+年間/, `リース期間：${leasePeriod}年間`);
+    el.innerHTML = esc(txt).replace(/\n/g, '<br>');
+  }
+
+  function buildMakerFilters(products) {
+    const makers = [...new Set(products.map(p => p.maker))];
+    document.getElementById('filter-maker').innerHTML = makers.map(m =>
+      `<button type="button" class="chip" data-group="maker" data-val="${esc(m)}" aria-pressed="false" onclick="toggleFilter(this)">${esc(m)}</button>`
+    ).join('');
+  }
+
+  function toggleFilter(btn) {
+    const group = btn.dataset.group;
+    const val = btn.dataset.val;
+    const idx = activeFilters[group].indexOf(val);
+    if (idx === -1) activeFilters[group].push(val); else activeFilters[group].splice(idx, 1);
+    btn.setAttribute('aria-pressed', idx === -1);
+    applyFilters();
+  }
+
+  function resetFilters() {
+    Object.keys(activeFilters).forEach(k => activeFilters[k] = []);
+    document.querySelectorAll('.chip').forEach(b => b.setAttribute('aria-pressed', 'false'));
+    document.getElementById('sort').value = 'default';
+    applyFilters();
+  }
+
+  function applyFilters() {
+    let filtered = allProducts;
+    if (activeFilters.maker.length)   filtered = filtered.filter(p => activeFilters.maker.includes(p.maker));
+    if (activeFilters.type.length)    filtered = filtered.filter(p => activeFilters.type.includes(p.type));
+    if (activeFilters.load.length)    filtered = filtered.filter(p => activeFilters.load.includes(p.load));
+    if (activeFilters.sochiku.length) filtered = filtered.filter(p => p.sochiku === true);
+    renderCards(filtered);
+  }
+
+  function calcCostPerKwh(p) {
+    const cap = parseFloat(p.capacity);
+    if (isNaN(cap) || cap <= 0) return null;
+    return Math.round(getPrice(p).ex / cap);
+  }
+
+  function sortProducts(list, mode) {
+    const arr = [...list];
+    const big = Number.MAX_SAFE_INTEGER;
+    if (mode === 'price') arr.sort((a, b) => getPrice(a).ex - getPrice(b).ex);
+    if (mode === 'cap')   arr.sort((a, b) => (parseFloat(b.capacity) || -1) - (parseFloat(a.capacity) || -1));
+    if (mode === 'cpk')   arr.sort((a, b) => (calcCostPerKwh(a) ?? big) - (calcCostPerKwh(b) ?? big));
+    return arr;
+  }
+
+  // 製品がどのシリーズ（カタログ・画像）に当たるかを sources.json の match で判定
+  function findSeries(p) {
+    if (!assetSources || !assetSources.series) return null;
+    return assetSources.series.find(se => {
+      const m = se.match || {};
+      if (m.maker && m.maker !== p.maker) return false;
+      if (m.type && m.type !== p.type) return false;
+      if (m.name_includes && !String(p.name).includes(m.name_includes)) return false;
+      if (m.name_any && !m.name_any.some(n => String(p.name).includes(n))) return false;
+      if (m.capacity && !m.capacity.includes(p.capacity)) return false;
+      return true;
+    }) || null;
+  }
+
+  function assetsFor(p) {
+    const se = findSeries(p);
+    const saved = (se && assetManifest && assetManifest.series && assetManifest.series[se.key]) || {};
+    const logo = assetManifest && assetManifest.logos && assetManifest.logos[p.maker] && assetManifest.logos[p.maker].file;
+    const catalogOfficial = (se && se.catalog) || p.url || '';
+    return {
+      logo: logo || '',
+      image: (se && se.image) ? (saved.image || '') : '',
+      imageNote: (se && se.image_note) || '',
+      catalog: saved.catalog_local || catalogOfficial,
+      archive: saved.catalog_local ? '' : (saved.catalog_archive || ''),
+      page: (se && se.page) || ''
+    };
+  }
+
+  function cardHtml(p, showMaker, i) {
+    const f = settings.features || {};
+    const inCompare = compareList.some(c => c._id === p._id);
+    const { ex, inTax } = getPrice(p);
+    const hasCap = !isNaN(parseFloat(p.capacity));
+
+    const cap = hasCap
+      ? `<div class="cap"><span class="cap-num">${esc(String(p.capacity).replace(/kWh$/i, ''))}</span><span class="cap-unit">kWh</span></div>`
+      : `<div class="cap"><div class="cap-v2h">${p.type === 'V2H' ? 'V2H' : esc(p.capacity)}</div></div>`;
+
+    const tags = [`<span class="tag">${esc(p.type)}</span>`];
+    if (p.load && p.load !== 'なし') tags.push(`<span class="tag">${esc(p.load)}</span>`);
+    if (p.sochiku) tags.push('<span class="tag sochiku">創蓄連携割引</span>');
+    const as = assetsFor(p);
+    const links = [];
+    if (f.catalog_link !== false) {
+      if (as.catalog) links.push(`<a class="catalog" href="${esc(as.catalog)}" target="_blank" rel="noopener">カタログ ›</a>`);
+      if (as.archive) links.push(`<a class="catalog sub" href="${esc(as.archive)}" target="_blank" rel="noopener">保存版 ›</a>`);
+      if (as.page) links.push(`<a class="catalog sub" href="${esc(as.page)}" target="_blank" rel="noopener">メーカー公式 ›</a>`);
+    }
+    const catalog = links.length ? `<div class="links">${links.join('')}</div>` : '';
+    const logo = as.logo
+      ? `<img class="maker-logo" src="${esc(as.logo)}" alt="${esc(p.maker)}" loading="lazy">`
+      : `<span class="card-maker" style="margin:0">${esc(p.maker)}</span>`;
+    const imgTag = as.image
+      ? `<img class="product" src="${esc(as.image)}" alt="${esc(p.maker + ' ' + p.name + ' ' + p.capacity)}の外観" loading="lazy">` : '';
+    const img = imgTag && as.imageNote
+      ? `<figure class="product-fig">${imgTag}<figcaption>${esc(as.imageNote)}</figcaption></figure>` : imgTag;
+    const taxLine = f.show_tax_price !== false ? `<div class="price-tax">税込 ${yen(inTax)}円</div>` : '';
+    const cmpBtn = f.compare_mode !== false
+      ? `<button type="button" class="cmp" aria-pressed="${inCompare}"
+           aria-label="${esc(p.maker + ' ' + p.name + ' ' + p.capacity)}を比較リストに${inCompare ? 'から外す' : '追加'}"
+           onclick="toggleCompare(${p._id})">${inCompare ? '✓ 比較中' : '＋ 比較に追加'}</button>` : '';
+
+    return `
+      <article class="card ${inCompare ? 'in-compare' : ''}" id="row-${p._id}" style="animation-delay:${Math.min(i, 12) * 30}ms">
+        <div class="card-top">${logo}</div>
+        <div class="card-tags">${tags.join('')}</div>
+        <div class="card-mid">
+          <div class="mid-text">
+            ${cap}
+            ${showMaker && as.logo ? `<div class="card-maker">${esc(p.maker)}</div>` : ''}
+            <div class="card-name">${esc(p.name)}</div>
+            ${catalog}
+          </div>
+          ${img}
+        </div>
+        <div class="card-foot">
+          <div class="price-block">
+            <div class="price-label">月額・税抜</div>
+            <div class="price-main">${yen(ex)}<small>円</small></div>
+            ${taxLine}
+          </div>
+          ${cmpBtn}
+        </div>
+      </article>`;
+  }
+
+  function renderCards(products) {
+    const container = document.getElementById('lineup');
+    document.getElementById('result-count').innerHTML = `<b>${products.length}</b> 件`;
+    if (!products.length) {
+      container.innerHTML = `<div class="no-result">この条件に合う製品はありません。<br>
+        <button type="button" class="reset-btn" onclick="resetFilters()">条件をクリアして全件を表示</button></div>`;
+      return;
+    }
+    const mode = document.getElementById('sort').value;
+    const label = `${leasePeriod}年リースの月額（税抜）`;
+    if (mode !== 'default') {
+      container.innerHTML = `
+        <section class="maker-section">
+          <div class="maker-head"><h2>${{price:'月額が安い順',cap:'容量が大きい順',cpk:'1kWhあたりが安い順'}[mode]}</h2><span>${label}</span></div>
+          <div class="grid">${sortProducts(products, mode).map((p, i) => cardHtml(p, true, i)).join('')}</div>
+        </section>`;
+      return;
+    }
+    const grouped = {};
+    products.forEach(p => { (grouped[p.maker] = grouped[p.maker] || []).push(p); });
+    container.innerHTML = Object.entries(grouped).map(([maker, items]) => `
+      <section class="maker-section">
+        <div class="maker-head"><h2>${esc(maker)}</h2><span>${items.length}製品｜${label}</span></div>
+        <div class="grid">${items.map((p, i) => cardHtml(p, false, i)).join('')}</div>
+      </section>`).join('');
+  }
+
+  function toggleCompare(id) {
+    if ((settings.features || {}).compare_mode === false) return;
+    const p = allProducts.find(p => p._id === id);
+    const idx = compareList.findIndex(c => c._id === id);
+    if (idx === -1) {
+      if (compareList.length >= 6) { alert('比較できるのは最大6件です'); return; }
+      compareList.push(p);
+    } else {
+      compareList.splice(idx, 1);
+    }
+    updateCompareBar();
+    const card = document.getElementById('row-' + id);
+    if (card) {
+      const on = compareList.some(c => c._id === id);
+      card.classList.toggle('in-compare', on);
+      const btn = card.querySelector('.cmp');
+      if (btn) { btn.setAttribute('aria-pressed', on); btn.textContent = on ? '✓ 比較中' : '＋ 比較に追加'; }
+    }
+  }
+
+  function updateCompareBar() {
+    const bar = document.getElementById('compare-bar');
+    if (compareList.length === 0) { bar.classList.remove('visible'); return; }
+    bar.classList.add('visible');
+    document.getElementById('compare-count').textContent = `${compareList.length}件（最大6件）`;
+    document.getElementById('compare-items').innerHTML = compareList.map(p => `
+        <div class="cb-item">
+          <button type="button" class="cb-remove" onclick="toggleCompare(${p._id})" aria-label="比較リストから外す">✕</button>
+          <div class="cb-item-name">${esc(p.maker)} ${esc(p.name)} ${esc(p.capacity)}</div>
+          <div class="cb-item-price">${yen(getPrice(p).ex)}円</div>
+        </div>`).join('');
+  }
+
+  function clearCompare() {
+    compareList = [];
+    updateCompareBar();
+    applyFilters();
+  }
+
+  function openModal() {
+    if (compareList.length < 2) { alert('2件以上選んでください'); return; }
+    const f = settings.features || {};
+    const costs = compareList.map(calcCostPerKwh).filter(v => v !== null);
+    const bestCpk = costs.length ? Math.min(...costs) : null;
+    const minEx = Math.min(...compareList.map(p => getPrice(p).ex));
+    document.getElementById('modal-period').textContent = `${leasePeriod}年リース`;
+
+    const head = compareList.map(p =>
+      `<th scope="col"><div class="cmp-maker">${esc(p.maker)}</div><div class="cmp-name">${esc(p.name)}</div></th>`).join('');
+    const row = (label, cells) => `<tr><th scope="row">${label}</th>${cells.join('')}</tr>`;
+
+    const rows = [
+      row('容量', compareList.map(p => `<td><span class="cmp-num">${esc(p.capacity)}</span></td>`)),
+      row('月額（税抜）', compareList.map(p => {
+        const ex = getPrice(p).ex;
+        return `<td class="${ex === minEx ? 'best' : ''}"><span class="cmp-num">${yen(ex)}<small>円</small></span>${ex === minEx ? '<span class="best-mark">最安</span>' : ''}</td>`;
+      })),
+      f.show_tax_price !== false
+        ? row('月額（税込）', compareList.map(p => `<td>${yen(getPrice(p).inTax)}円</td>`)) : '',
+      row('1kWhあたり', compareList.map(p => {
+        const c = calcCostPerKwh(p);
+        const best = c !== null && c === bestCpk;
+        return `<td class="${best ? 'best' : ''}">${c ? `<span class="cmp-num">${yen(c)}<small>円</small></span>` : '―'}${best ? '<span class="best-mark">コスパ最良</span>' : ''}</td>`;
+      })),
+      row('タイプ', compareList.map(p => `<td>${esc(p.type)}</td>`)),
+      row('負荷タイプ', compareList.map(p => `<td>${esc(p.load)}</td>`)),
+      row('創蓄連携割引', compareList.map(p => `<td>${p.sochiku ? '対象' : '―'}</td>`)),
+    ].join('');
+
+    document.getElementById('compare-table').innerHTML =
+      `<table class="cmp-table"><thead><tr><th scope="row"></th>${head}</tr></thead><tbody>${rows}</tbody></table>`;
+    document.getElementById('compare-modal').classList.add('open');
+    document.querySelector('.modal-close').focus();
+  }
+
+  function closeModal() { document.getElementById('compare-modal').classList.remove('open'); }
+  document.getElementById('compare-modal').addEventListener('click', function(e) {
+    if (e.target === this) closeModal();
+  });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') closeModal(); });
+</script>
+</body>
+</html>
